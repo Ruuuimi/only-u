@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Dua Perjalanan di Kursi yang Sama</title>
+    <meta
+      name="claude:search"
+      content="Cerita interaktif bergulir tentang delapan tahun dua orang yang bertemu, berpisah, dan kembali, berakhir pada dua perjalanan di mobil yang sama. Pembaca menggulir lewat hujan, kenangan, dan surat perpisahan. Nuansa gelap hangat, sinematik, melankolis; mirip kisah scrollytelling perpisahan."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Google Fonts: Cormorant Garamond (Serif Puitis) & Plus Jakarta Sans (Narasi Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+            colors: {
+              night: "#080C16",
+              rainBlue: "#0B132B",
+              voidGray: "#121214",
+              warmAmber: "#1E1512",
+              creamPaper: "#F5F0E6",
+              mutedGold: "#D4AF37",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Kustomisasi Scrollbar & Dasar */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #080c16;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(245, 240, 230, 0.2);
+        border-radius: 9999px;
+      }
+
+      body {
+        background-color: #080c16;
+        color: #f5f0e6;
+        transition: background-color 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-x: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      /* Animasi Bokeh Lampu Jalanan */
+      @keyframes floatBokeh {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.25;
+        }
+        50% {
+          transform: translate(15px, -20px) scale(1.1);
+          opacity: 0.45;
+        }
+      }
+      .bokeh-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(45px);
+        pointer-events: none;
+        animation: floatBokeh 12s infinite ease-in-out;
+      }
+
+      /* Animasi Muncul Saat Scroll (Reveal) */
+      .reveal-element {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-element.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Efek Kertas Struk Belanja / Catatan Saku */
+      .receipt-card {
+        background: linear-gradient(180deg, #f7f3ea 0%, #ede6d6 100%);
+        color: #1f1d1a;
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        position: relative;
+      }
+      /* Efek gerigi kertas di atas dan bawah struk */
+      .receipt-jagged-top {
+        background-image:
+          linear-gradient(135deg, transparent 50%, #f7f3ea 50%),
+          linear-gradient(225deg, transparent 50%, #f7f3ea 50%);
+        background-position:
+          top left,
+          top left;
+        background-size: 14px 14px;
+        background-repeat: repeat-x;
+        height: 7px;
+        width: 100%;
+        position: absolute;
+        top: -7px;
+        left: 0;
+      }
+      .receipt-jagged-bottom {
+        background-image:
+          linear-gradient(45deg, transparent 50%, #ede6d6 50%),
+          linear-gradient(-45deg, transparent 50%, #ede6d6 50%);
+        background-position:
+          bottom left,
+          bottom left;
+        background-size: 14px 14px;
+        background-repeat: repeat-x;
+        height: 7px;
+        width: 100%;
+        position: absolute;
+        bottom: -7px;
+        left: 0;
+      }
+
+      /* Animasi Denyut Cahaya Titik Berhenti */
+      @keyframes pulseRing {
+        0% {
+          transform: scale(0.8);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(2.4);
+          opacity: 0;
+        }
+      }
+      .pulse-ring::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1px solid #f59e0b;
+        animation: pulseRing 2.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+
+      /* Animasi Lingkaran Hold-to-Remember */
+      .hold-circle-progress {
+        transition: stroke-dashoffset 0.1s linear;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+
+      /* Efek Lampu Kabin / Dashboard di Penutup */
+      .windshield-glow {
+        background: radial-gradient(
+          ellipse at 50% 100%,
+          rgba(212, 175, 55, 0.12) 0%,
+          rgba(30, 21, 18, 0) 70%
+        );
+      }
+
+      /* Animasi Denyut Jantung Hangat untuk Bingkai Kosong Babak 2 */
+      @keyframes heartbeatGlow {
+        0%,
+        100% {
+          transform: scale(0.95);
+          opacity: 0.25;
+        }
+        15% {
+          transform: scale(1.12);
+          opacity: 0.55;
+        }
+        30% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        45% {
+          transform: scale(1.18);
+          opacity: 0.65;
+        }
+        70% {
+          transform: scale(0.95);
+          opacity: 0.25;
+        }
+      }
+      .heartbeat-orb {
+        animation: heartbeatGlow 3.2s infinite ease-in-out;
+      }
+
+      /* Efek Scanline Halus Camcorder */
+      .camcorder-scanlines {
+        background: linear-gradient(
+          rgba(18, 16, 16, 0) 50%,
+          rgba(0, 0, 0, 0.25) 50%
+        );
+        background-size: 100% 4px;
+      }
+
+      /* Butiran film halus di seluruh halaman */
+      body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:15;opacity:.07;
+        background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+      #roadProgress{background:linear-gradient(90deg,rgba(125,211,252,.0),#D4AF37 70%,#f9a8c9);box-shadow:0 0 12px rgba(212,175,55,.6);transition:width .15s linear}
+
+      /* Penutup: urutan muncul perlahan + bunga mekar */
+      .fin{opacity:0;transform:translateY(16px)}
+      #finalScreenOverlay.open .fin{animation:finIn 1.8s cubic-bezier(.22,1,.36,1) forwards}
+      #finalScreenOverlay.open .fin-0{animation-delay:.6s}
+      #finalScreenOverlay.open .fin-1{animation-delay:1.4s}
+      #finalScreenOverlay.open .fin-2{animation-delay:3s}
+      #finalScreenOverlay.open .fin-3{animation-delay:7s}
+      #finalScreenOverlay.open .fin-4{animation-delay:9s}
+      @keyframes finIn{to{opacity:1;transform:none}}
+      .bloom{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+      #finalScreenOverlay.open .bloom{animation:bloomIn 2.2s cubic-bezier(.34,1.4,.5,1) forwards;animation-delay:var(--d)}
+      @keyframes bloomIn{to{transform:scale(1);opacity:1}}
+      .stem{stroke-dasharray:1;stroke-dashoffset:1}
+      #finalScreenOverlay.open .stem{animation:drawStem 2.2s ease-out forwards;animation-delay:var(--d)}
+      @keyframes drawStem{to{stroke-dashoffset:0}}
+      .sway{transform-box:fill-box;transform-origin:50% 100%}
+      #finalScreenOverlay.open .sway{animation:swayIt 7s ease-in-out 8s infinite}
+      @keyframes swayIt{50%{transform:rotate(1.4deg)}}
+      @media (prefers-reduced-motion:reduce){.fin,.bloom,.stem{animation-duration:.01s!important;animation-delay:0s!important}}
+    </style>
+  </head>
+  <body
+    class="font-sans antialiased selection:bg-amber-500/20 selection:text-amber-200"
+  >
+    <!-- Kanvas Efek Cuaca & Partikel (Lapisan Latar Belakang Tetap) -->
+    <canvas
+      id="atmosphereCanvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-0"
+    ></canvas>
+
+    <!-- Lapisan Bokeh Lampu Jalanan (Aktif di Babak 1 & 2) -->
+    <div
+      id="bokehLayer"
+      class="fixed inset-0 pointer-events-none z-0 transition-opacity duration-1000 opacity-80"
+    >
+      <div
+        class="bokeh-orb w-64 h-64 bg-amber-500/20 top-[15%] left-[10%]"
+        style="animation-delay: 0s"
+      ></div>
+      <div
+        class="bokeh-orb w-80 h-80 bg-orange-600/15 top-[55%] right-[8%]"
+        style="animation-delay: -4s"
+      ></div>
+      <div
+        class="bokeh-orb w-56 h-56 bg-sky-400/15 bottom-[15%] left-[25%]"
+        style="animation-delay: -8s"
+      ></div>
+    </div>
+
+    <div id="roadProgress" class="fixed top-0 left-0 h-[2px] z-50 pointer-events-none" style="width:0%"></div>
+
+    <!-- Kontrol Navigasi Atas Minimalis (Audio & Indikator Babak) -->
+    <header
+      class="fixed top-0 left-0 right-0 z-40 px-6 py-5 flex items-center justify-between pointer-events-none"
+    >
+      <div class="flex items-center space-x-3 pointer-events-auto">
+        <span
+          id="chapterBadge"
+          class="text-[11px] uppercase tracking-[0.25em] text-creamPaper/50 font-light transition-all duration-700"
+        >
+          Prolog • Kaca Depan
+        </span>
+      </div>
+
+      <!-- Tombol Audio Ambient (Suara Hujan <-> Piano Melankolis) -->
+      <button
+        id="audioToggleBtn"
+        aria-label="Atur Suara Latar"
+        class="pointer-events-auto group flex items-center space-x-2.5 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md transition-all duration-300"
+      >
+        <div
+          class="flex items-end space-x-0.5 h-3 w-3.5 justify-center"
+          id="soundBars"
+        >
+          <span
+            class="w-0.5 h-1.5 bg-creamPaper/60 rounded-full transition-all duration-300"
+          ></span>
+          <span
+            class="w-0.5 h-2.5 bg-creamPaper/60 rounded-full transition-all duration-300"
+          ></span>
+          <span
+            class="w-0.5 h-1 bg-creamPaper/60 rounded-full transition-all duration-300"
+          ></span>
+        </div>
+        <span
+          id="audioStatusText"
+          class="text-xs tracking-wider text-creamPaper/70 group-hover:text-creamPaper"
+          >Suara: Mati</span
+        >
+      </button>
+    </header>
+
+    <!-- KONTEN UTAMA: 5 BABAK SCROLLYTELLING -->
+    <main
+      id="mainStoryContainer"
+      class="relative z-10 transition-opacity duration-1000"
+    >
+      <!-- =====================================================================
+             BABAK 1: GERBANG PEMBUKA (THE THRESHOLD)
+             ===================================================================== -->
+      <section
+        id="babak-1"
+        data-chapter="Prolog • Kaca Depan"
+        data-theme="night"
+        class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative"
+      >
+        <div class="max-w-2xl mx-auto space-y-8">
+          <p
+            class="text-xs uppercase tracking-[0.35em] text-sky-300/60 font-light reveal-element"
+          >
+            Arsip Sebuah Perjalanan
+          </p>
+
+          <h1
+            class="font-serif italic text-3xl sm:text-5xl md:text-[3.25rem] leading-[1.3] text-creamPaper font-normal reveal-element"
+            style="transition-delay: 200ms"
+          >
+            “Ada dua perjalanan di dalam mobil yang tidak akan pernah aku lupa.
+            Satunya dimulai di tengah hujan, satunya berakhir saat langit sudah
+            reda.”
+          </h1>
+
+          <p
+            class="text-sm sm:text-base text-creamPaper/50 font-light max-w-md mx-auto leading-relaxed reveal-element"
+            style="transition-delay: 400ms"
+          >
+            Gunakan earphone jika ada. Luangkan waktu sebentar saja sebelum kita
+            benar-benar sampai di tujuan masing-masing.
+          </p>
+
+          <div class="pt-6 reveal-element" style="transition-delay: 600ms">
+            <button
+              id="enterCarBtn"
+              class="group relative inline-flex items-center space-x-3 px-8 py-4 rounded-full bg-creamPaper/10 hover:bg-creamPaper/15 border border-creamPaper/25 text-creamPaper text-sm tracking-[0.15em] uppercase transition-all duration-500 shadow-[0_0_30px_rgba(245,240,230,0.08)] hover:shadow-[0_0_40px_rgba(245,240,230,0.18)]"
+            >
+              <span>Mulai dari Awal</span>
+              <svg
+                class="w-4 h-4 text-creamPaper/70 group-hover:translate-y-0.5 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Petunjuk Scroll Halus di Bawah -->
+        <div
+          class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-40"
+        >
+          <span class="text-[10px] uppercase tracking-[0.25em]"
+            >Gulir Perlahan</span
+          >
+          <div
+            class="w-px h-8 bg-gradient-to-b from-creamPaper to-transparent"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        id="babak-awal"
+        data-chapter="Babak Awal • Masa SMP"
+        data-theme="dawn"
+        class="py-28 px-6 relative"
+      >
+        <div class="max-w-2xl mx-auto w-full space-y-14">
+          <h2
+            class="font-serif italic text-3xl sm:text-4xl text-creamPaper leading-tight reveal-element"
+          >
+            Sebelum ada hujan, sebelum ada mobil, kita hanyalah dua anak di
+            sekolah yang sama.
+          </h2>
+          <div class="space-y-12 border-l border-amber-200/20 ml-1">
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-1 • SMP
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Kita bertemu di bangku SMP. Belum ada cinta di antara kita,
+                hanya dua orang yang kebetulan satu sekolah. Tapi aku selalu
+                diam-diam memperhatikanmu, lalu perlahan jatuh cinta. Aku
+                mendekat dengan caraku, sepelan dan senyaman yang kamu mau. Kita
+                mulai bicara, mulai menulis cerita hidup bersama, kebanyakan
+                lewat layar, lewat dunia digital. Sampai tiba perpisahan pertama
+                kita.
+              </p>
+            </div>
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-2 • SMP
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Kita hanya teman sekelas biasa. Tidak banyak bicara, tidak ada
+                momen istimewa. Perasaanku tidak berubah, dan aku tidak pernah
+                tahu apakah perasaanmu sama atau tidak.
+              </p>
+            </div>
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-3 • SMP
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Pelan-pelan kita kembali. Mengulang kenangan lama, membuat
+                beberapa yang baru. Dan lagi-lagi, kita berpisah.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="babak-tumbuh"
+        data-chapter="Babak Tumbuh • Masa SMA"
+        data-theme="dawn"
+        class="py-28 px-6 relative"
+      >
+        <div class="max-w-2xl mx-auto w-full space-y-14">
+          <h2
+            class="font-serif italic text-3xl sm:text-4xl text-creamPaper leading-tight reveal-element"
+          >
+            Jalan kita berbeda, tapi entah kenapa selalu saling mencari.
+          </h2>
+          <div class="space-y-12 border-l border-amber-200/20 ml-1">
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-4 • SMA
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Awal SMA terasa hampa dan asing tanpa kamu. Lalu suatu hari kamu
+                membuka hatimu lagi, mendekat lagi, dan menceritakan semuanya:
+                hidupmu, kisahmu. Kita kembali bersama. Satu kota, sekolah
+                berbeda tapi berdekatan, dan kita tetap merawat kenangan lewat
+                layar. Rumah kita berbeda, tapi rasanya serumah.
+              </p>
+            </div>
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-5 • SMA
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Kita bersama selayaknya pasangan, menambah kenangan baru. Kita
+                sama-sama masih muda, sama-sama belum tahu cara merawatnya.
+                Sampai masalah demi masalah datang dan kita tidak sempat
+                membereskannya. Semuanya berakhir tanpa penyelesaian.
+              </p>
+            </div>
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-6 • Asing
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Kita benar-benar asing, tapi perasaanku tidak pernah pudar. Kita
+                pernah berjanji kuliah di universitas yang sama, jauh dari kota
+                kita, berdua. Janji itu tidak pernah menjadi apa-apa.
+              </p>
+            </div>
+            <div class="relative pl-8 reveal-element">
+              <span
+                class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-amber-300/80 shadow-[0_0_12px_rgba(252,211,77,0.5)]"
+              ></span>
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-2"
+              >
+                Tahun ke-7 • Kuliah
+              </p>
+              <p
+                class="font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+              >
+                Kita masuk universitas yang sama, prodi berbeda. Tanpa janji apa
+                pun, seolah semesta mempertemukan kita lagi. Dan di tahun inilah
+                hujan itu turun.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+             BABAK 2: PERJALANAN PERTAMA — BUKTI NYATA (THE RECORDED RAIN)
+             ===================================================================== -->
+      <section
+        id="babak-2"
+        data-chapter="Babak I • Bukti Nyata"
+        data-theme="rain"
+        class="min-h-screen py-28 px-6 flex flex-col justify-center relative"
+      >
+        <div class="max-w-3xl mx-auto w-full space-y-16">
+          <!-- Narasi Pembuka Babak 2 -->
+          <div class="space-y-6 reveal-element">
+            <div
+              class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-300 text-xs tracking-widest uppercase"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"
+              ></span>
+              <span>Perjalanan Pertama • Terekam Lensa</span>
+            </div>
+            <h2
+              class="font-serif text-3xl sm:text-4xl md:text-5xl text-creamPaper leading-tight"
+            >
+              Kaca yang berembun, wiper yang berpacu, dan tawa yang hangat.
+            </h2>
+            <p
+              class="text-creamPaper/75 text-base sm:text-lg font-light leading-relaxed"
+            >
+              Hari itu langit seperti sengaja menumpahkan seluruh isinya. Kita
+              di dalam mobil, menembus jalanan basah yang memantulkan cahaya
+              lampu jalan berwarna jingga. Tidak ada rencana besar—hanya dua
+              orang yang sama-sama tidak ingin perjalanan itu cepat selesai.
+            </p>
+          </div>
+
+          <!-- Visual Jalur Perjalanan & Titik Berhenti Interaktif -->
+          <div class="relative py-6 reveal-element">
+            <div class="flex flex-col items-center">
+              <!-- Garis Rute Atas -->
+              <div
+                class="w-px h-14 bg-gradient-to-b from-transparent via-sky-300/40 to-amber-400/80"
+              ></div>
+
+              <!-- Titik Berhenti Bercahaya -->
+              <button
+                id="toggleReceiptBtn"
+                class="group relative my-2 flex flex-col items-center focus:outline-none"
+              >
+                <div
+                  class="w-5 h-5 rounded-full bg-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.8)] pulse-ring flex items-center justify-center transition-transform duration-300 group-hover:scale-125"
+                >
+                  <div class="w-2 h-2 rounded-full bg-night"></div>
+                </div>
+                <span
+                  class="mt-3 text-xs uppercase tracking-[0.2em] text-amber-300/90 group-hover:text-amber-200 transition-colors"
+                >
+                  [ Klik Titik Berhenti Ini ]
+                </span>
+              </button>
+
+              <!-- Garis Rute Bawah -->
+              <div
+                class="w-px h-14 bg-gradient-to-b from-amber-400/80 via-sky-300/30 to-transparent"
+              ></div>
+            </div>
+
+            <!-- Kartu Interaktif: Struk Belanja / Catatan Saku -->
+            <div
+              id="receiptWrapper"
+              class="max-w-sm mx-auto mt-4 transition-all duration-700 ease-out overflow-hidden"
+            >
+              <div
+                id="receiptCard"
+                class="receipt-card rounded-sm p-6 sm:p-7 mx-2 my-3 transform transition-all duration-500 cursor-pointer hover:-translate-y-1"
+                style="transform: scale(0.98)"
+              >
+                <div class="receipt-jagged-top"></div>
+
+                <!-- Header Struk -->
+                <div
+                  class="border-b border-dashed border-stone-400 pb-4 mb-4 text-center"
+                >
+                  <p
+                    class="text-[10px] uppercase tracking-[0.25em] text-stone-500"
+                  >
+                    Catatan Saku • Titik Berhenti
+                  </p>
+                  <h3
+                    class="font-serif italic text-xl font-semibold text-stone-800 mt-1"
+                  >
+                    Pemberhentian di Tengah Hujan
+                  </h3>
+                  <p class="text-[11px] font-mono text-stone-500 mt-1">
+                    CUACA: HUJAN DERAS • SUHU: DINGIN
+                  </p>
+                </div>
+
+                <!-- Isi Daftar Kenangan (Gaya Struk) -->
+                <div
+                  class="space-y-2.5 font-mono text-xs text-stone-700 border-b border-dashed border-stone-400 pb-4 mb-4"
+                >
+                  <div class="flex justify-between">
+                    <span>01. Beberapa bungkus cemilan</span>
+                    <span>1x</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>02. Obrolan tanpa jeda</span>
+                    <span>∞</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>03. Rasa nyaman di kursi sebelah</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+
+                <!-- Pesan Tersembunyi Saat Struk Dibuka -->
+                <div
+                  id="receiptMessage"
+                  class="hidden text-sm font-serif italic text-stone-800 leading-relaxed text-center"
+                >
+                  “Kita berhenti sebentar cuma buat beli beberapa cemilan. Di
+                  sela-sela rintik hujan itu, aku sempat merekam beberapa detik
+                  suasana kita—tanpa tahu bahwa rekaman itu akan jadi
+                  satu-satunya bukti visual kita di dalam mobil ini.”
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-stone-300/80 text-center">
+                  <span
+                    id="receiptHint"
+                    class="text-[10px] uppercase tracking-widest text-stone-500"
+                  >
+                    Sentuh kartu untuk melipat / membuka catatan
+                  </span>
+                </div>
+
+                <div class="receipt-jagged-bottom"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BINGKAI VIDEO KACA DEPAN / CAMCORDER (THE RECORDED RAIN) -->
+          <div class="space-y-4 reveal-element">
+            <div
+              id="videoFrameContainer"
+              class="relative w-full max-w-sm mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-[#060913] border border-sky-300/20 shadow-[0_25px_60px_rgba(0,0,0,0.75)] group"
+            >
+              <!-- 1. Preview Kanvas Simulasi Kaca Mobil Hujan (Tampil default sebelum video asli dimuat) -->
+              <canvas
+                id="windshieldFallbackCanvas"
+                class="absolute inset-0 w-full h-full object-cover opacity-90"
+              ></canvas>
+
+              <!-- 2. Elemen Video Asli (Ganti atribut src="nama-videomu.mp4" di sini atau muat lewat tombol di pojok frame) -->
+              <video
+                id="rainMemoryVideo"
+                class="hidden absolute inset-0 w-full h-full object-cover filter brightness-90 contrast-105"
+                loop
+                muted
+                playsinline
+              >
+                <source src="momen-hujan.mp4" type="video/mp4" />
+              </video>
+
+              <!-- Lapisan Vignette & Scanline Camcorder Halus -->
+              <div
+                class="absolute inset-0 camcorder-scanlines pointer-events-none opacity-40"
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/50 pointer-events-none"
+              ></div>
+
+              <!-- Overlay HUD Camcorder Atas -->
+              <div
+                class="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-widest text-creamPaper/80 pointer-events-none"
+              >
+                <div
+                  class="flex items-center space-x-2 bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/10"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-red-500 animate-pulse"
+                  ></span>
+                  <span>REC • HUJAN PERTAMA</span>
+                </div>
+                <span
+                  class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/10 text-sky-200/80"
+                >
+                  CAM 01 // DALAM MOBIL
+                </span>
+              </div>
+
+              <!-- Kontrol Bawah Bingkai Video (Putar Suara Asli) -->
+              <div
+                class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-20"
+              >
+                <button
+                  id="toggleVideoAudioBtn"
+                  class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 backdrop-blur-md text-xs text-creamPaper/90 transition-all duration-300"
+                >
+                  <svg
+                    id="videoAudioIcon"
+                    class="w-3.5 h-3.5 text-sky-300"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                    ></path>
+                  </svg>
+                  <span id="videoAudioBtnText">Putar Suara Momen Ini</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Catatan Kecil di Bawah Video -->
+            <p
+              class="font-serif italic text-lg sm:text-xl text-sky-200/80 text-center pt-2"
+            >
+              “Di hari ini, kita masih sempat mengeluarkan kamera. Kita pikir
+              waktu masih panjang.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="babak-kecil"
+        data-chapter="Selingan • Yang Tidak Terekam"
+        data-theme="void"
+        class="py-28 px-6 relative"
+      >
+        <div class="max-w-2xl mx-auto w-full space-y-12">
+          <h2
+            class="font-serif italic text-3xl sm:text-4xl text-creamPaper leading-tight reveal-element"
+          >
+            Ada hal-hal kecil yang tidak pernah sempat kufoto.
+          </h2>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div
+              class="p-6 rounded-2xl bg-white/[0.03] border border-amber-200/15 reveal-element"
+            >
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-3"
+              >
+                Lagu-lagunya
+              </p>
+              <p class="font-serif text-xl text-creamPaper/90 leading-relaxed">
+                Dia mendengarkan banyak lagu. Yang paling menempel di ingatanku:
+                Raim Laode, Skyline, Olivia Rodrigo, dan Blue milik Yung Kai.
+                Satu nada saja bisa membawaku kembali ke kursi sebelahku.
+              </p>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white/[0.03] border border-amber-200/15 reveal-element"
+            >
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-3"
+              >
+                Batuknya
+              </p>
+              <p class="font-serif text-xl text-creamPaper/90 leading-relaxed">
+                Setiap kali batuk, dia selalu menjulurkan lidahnya. Hal sekecil
+                itu, dan aku tidak pernah bosan melihatnya.
+              </p>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white/[0.03] border border-amber-200/15 reveal-element"
+            >
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-3"
+              >
+                Napas tidurnya
+              </p>
+              <p class="font-serif text-xl text-creamPaper/90 leading-relaxed">
+                Dia tidur dengan suara napas yang begitu indah. Tidak pernah
+                kurekam, tapi telingaku menyimpannya.
+              </p>
+            </div>
+            <div
+              class="p-6 rounded-2xl bg-white/[0.03] border border-amber-200/15 reveal-element"
+            >
+              <p
+                class="text-[11px] uppercase tracking-[0.25em] text-amber-300/70 mb-3"
+              >
+                Satu kata
+              </p>
+              <p class="font-serif text-xl text-creamPaper/90 leading-relaxed">
+                “Ipan.” Nama panggilan kecilku, yang juga jadi panggilan di
+                antara kita berdua. Kata yang paling sering dia ucapkan, dan
+                tidak ada yang mengucapkannya sehangat dia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+             BABAK 3: JEDA WAKTU (THE DISTANCE & RETURN)
+             ===================================================================== -->
+      <section
+        id="babak-3"
+        data-chapter="Babak II • Jeda & Kembali"
+        data-theme="void"
+        class="min-h-screen py-32 px-6 flex flex-col items-center justify-center text-center relative"
+      >
+        <div class="max-w-xl mx-auto space-y-24">
+          <!-- Fase Berpisah Pertama -->
+          <div class="space-y-6 reveal-element">
+            <p class="text-xs uppercase tracking-[0.3em] text-zinc-500">
+              Beberapa Bulan Kemudian
+            </p>
+            <p
+              class="font-serif italic text-2xl sm:text-4xl text-zinc-300 leading-relaxed"
+            >
+              “Lalu hujan itu berhenti, dan tanpa sadar kita ikut berhenti di
+              jalan yang berbeda.”
+            </p>
+            <p
+              class="text-sm sm:text-base text-zinc-400 font-light leading-relaxed"
+            >
+              Ada jarak beberapa bulan di antara kita. Hari-hari berjalan sunyi,
+              kursi di sebelahku kembali kosong, dan aku belajar bagaimana
+              rasanya kehilangan seseorang yang kehadirannya pernah terasa
+              begitu dekat.
+            </p>
+          </div>
+
+          <!-- Garis Penghubung Waktu -->
+          <div class="flex flex-col items-center space-y-3 reveal-element">
+            <div class="w-1.5 h-1.5 rounded-full bg-zinc-600"></div>
+            <div
+              class="w-px h-20 bg-gradient-to-b from-zinc-600 via-zinc-500 to-amber-400/60"
+            ></div>
+            <div
+              class="w-2 h-2 rounded-full bg-amber-300/80 shadow-[0_0_15px_rgba(252,211,77,0.6)]"
+            ></div>
+          </div>
+
+          <!-- Fase Kembali -->
+          <div class="space-y-6 reveal-element">
+            <p class="text-xs uppercase tracking-[0.3em] text-amber-300/70">
+              Dan Beberapa Bulan Setelahnya...
+            </p>
+            <h3
+              class="font-serif text-3xl sm:text-4xl text-creamPaper leading-snug"
+            >
+              Semesta mengizinkan kita kembali.
+            </h3>
+            <p
+              class="text-sm sm:text-base text-creamPaper/70 font-light leading-relaxed"
+            >
+              Rasanya seperti menemukan jalan pulang setelah lama tersesat. Aku
+              sempat berpikir, kali ini kita diberi kesempatan kedua untuk
+              memperbaiki semuanya dan tinggal lebih lama.
+            </p>
+          </div>
+
+          <div class="space-y-6 reveal-element">
+            <p class="text-xs uppercase tracking-[0.3em] text-zinc-500">
+              Tahun ke-8 • Satu Malam
+            </p>
+            <p
+              class="font-serif italic text-2xl sm:text-3xl text-zinc-300 leading-relaxed"
+            >
+              “Lalu datang satu malam yang rasanya menghentikan dunia.”
+            </p>
+            <p
+              class="text-sm sm:text-base text-zinc-400 font-light leading-relaxed"
+            >
+              Duniamu kacau, duniaku pun kacau, dan itu karena ulahku. Esoknya
+              aku mencari jalan untuk kembali, dan kamu mengizinkan, dengan
+              benci dan sayang yang hidup berdampingan di dalam dirimu. Tidak
+              stabil, tidak tenang. Kamu tidak lagi percaya padaku, tapi kamu
+              tetap datang.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+             BABAK 4: PERJALANAN KEDUA — BINGKAI KOSONG YANG PENUH (KLIMAKS)
+             ===================================================================== -->
+      <section
+        id="babak-4"
+        data-chapter="Babak III • Tanpa Kamera"
+        data-theme="warm"
+        class="min-h-screen py-28 px-6 flex flex-col justify-center relative"
+      >
+        <div class="max-w-3xl mx-auto w-full space-y-16">
+          <!-- Narasi Cermin -->
+          <div class="space-y-6 reveal-element">
+            <div
+              class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-amber-300 text-xs tracking-widest uppercase"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span>Perjalanan Kedua • Tanpa Lensa</span>
+            </div>
+            <h2
+              class="font-serif text-3xl sm:text-5xl text-creamPaper leading-tight"
+            >
+              Mobil yang sama, kursi yang sama. Kali ini tidak ada hujan.
+            </h2>
+            <p
+              class="text-creamPaper/80 text-base sm:text-lg font-light leading-relaxed"
+            >
+              Kita mengulang momen itu—berkendara berdua di dalam mobil yang
+              sama. Langit di luar cerah dan tenang, tidak ada rintik hujan yang
+              mengetuk kaca, tidak ada dingin yang memaksa kita merapat.
+            </p>
+            <p
+              class="text-creamPaper/80 text-base sm:text-lg font-light leading-relaxed"
+            >
+              Di perjalanan kedua ini, kita bisa berpelukan lebih erat dan
+              berciuman dengan utuh. Hangat sekali rasanya, sampai aku berharap
+              waktu bisa membeku detik itu juga.
+            </p>
+            <p
+              class="text-creamPaper/80 text-base sm:text-lg font-light leading-relaxed"
+            >
+              Berjam-jam kita bersama dengan perasaan yang campur aduk.
+              Mengucapkan selamat tinggal ternyata jauh lebih sulit daripada
+              yang pernah kubayangkan.
+            </p>
+          </div>
+
+          <!-- CERMIN YANG KONTRAS: BINGKAI KOSONG TANPA VIDEO (THE UNRECORDED EMBRACE) -->
+          <div class="space-y-4 reveal-element">
+            <div
+              class="relative w-full max-w-sm mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-gradient-to-br from-[#160F0D] via-[#1E1410] to-[#120C0A] border border-amber-400/25 shadow-[0_25px_60px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center p-6 sm:p-10 text-center"
+            >
+              <!-- Denyut Cahaya Emas di Tengah (Simbol Detak Jantung & Kehangatan) -->
+              <div
+                class="absolute w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-amber-500/20 blur-3xl heartbeat-orb pointer-events-none"
+              ></div>
+              <div
+                class="absolute w-24 h-24 rounded-full bg-amber-300/15 blur-xl heartbeat-orb pointer-events-none"
+                style="animation-delay: 0.4s"
+              ></div>
+
+              <!-- Overlay HUD Atas yang Kontras dengan Babak 1 -->
+              <div
+                class="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-widest text-amber-200/50 pointer-events-none"
+              >
+                <div
+                  class="flex items-center space-x-2 bg-black/30 px-2.5 py-1 rounded-md border border-amber-300/10"
+                >
+                  <span class="w-2 h-2 rounded-full bg-amber-400/50"></span>
+                  <span>NO REC • LANGIT REDA</span>
+                </div>
+                <span
+                  class="bg-black/30 px-2.5 py-1 rounded-md border border-amber-300/10"
+                >
+                  0 FOTO // 0 VIDEO
+                </span>
+              </div>
+
+              <!-- Pesan Inti di Tengah Bingkai Kosong -->
+              <div class="relative z-10 max-w-lg mx-auto space-y-4">
+                <div
+                  class="w-8 h-8 mx-auto rounded-full bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-amber-300/80 mb-2"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
+                    ></path>
+                  </svg>
+                </div>
+                <p
+                  class="font-serif italic text-xl sm:text-2xl md:text-[1.65rem] text-creamPaper/95 leading-relaxed"
+                >
+                  “Tidak ada kamera yang menyala di perjalanan kedua ini. Tidak
+                  ada foto, tidak ada video.”
+                </p>
+                <p
+                  class="text-xs sm:text-sm text-amber-100/70 font-light leading-relaxed"
+                >
+                  Karena hari itu, kedua tanganku terlalu sibuk memelukmu
+                  erat-erat, dan mataku terlalu takut melewatkan wajahmu kalau
+                  harus melihat lewat layar.
+                </p>
+              </div>
+            </div>
+
+            <p
+              class="font-serif italic text-xl sm:text-2xl text-amber-200/90 text-center pt-2"
+            >
+              “Sayangnya, Tuhan punya rencana lain. Momen sehangat itu justru
+              menjadi salam perpisahan kita yang sesungguhnya.”
+            </p>
+          </div>
+
+          <!-- Fitur Interaktif: Tahan untuk Mengingat (Hold to Remember) -->
+          <div
+            class="pt-4 pb-4 flex flex-col items-center text-center reveal-element"
+          >
+            <div
+              class="p-8 sm:p-10 rounded-3xl bg-white/[0.03] border border-amber-200/15 backdrop-blur-sm max-w-xl w-full relative overflow-hidden"
+            >
+              <!-- Cahaya Latar Saat Tombol Ditahan -->
+              <div
+                id="holdGlowBg"
+                class="absolute inset-0 bg-gradient-to-t from-amber-500/15 via-amber-400/5 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none"
+              ></div>
+
+              <p
+                class="text-xs uppercase tracking-[0.25em] text-amber-300/70 mb-6"
+              >
+                Memori Inti • Sentuh &amp; Tahan
+              </p>
+
+              <!-- Tombol Lingkaran Interaktif -->
+              <div
+                class="relative inline-flex items-center justify-center my-2"
+              >
+                <svg class="w-28 h-28" viewBox="0 0 100 100">
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="44"
+                    stroke="rgba(245, 240, 230, 0.12)"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <circle
+                    id="holdProgressCircle"
+                    class="hold-circle-progress"
+                    cx="50"
+                    cy="50"
+                    r="44"
+                    stroke="#D4AF37"
+                    stroke-width="2.5"
+                    stroke-dasharray="276.46"
+                    stroke-dashoffset="276.46"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                </svg>
+                <button
+                  id="holdRememberBtn"
+                  aria-label="Tahan untuk mengingat"
+                  class="absolute inset-2 rounded-full bg-amber-500/10 hover:bg-amber-500/20 active:scale-95 border border-amber-300/30 flex flex-col items-center justify-center text-creamPaper transition-all duration-200 cursor-pointer"
+                >
+                  <svg
+                    class="w-6 h-6 text-amber-300 mb-1"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    />
+                  </svg>
+                  <span
+                    class="text-[10px] uppercase tracking-widest text-amber-200/80"
+                    >Tahan</span
+                  >
+                </button>
+              </div>
+
+              <p
+                id="holdHintText"
+                class="mt-4 text-xs text-creamPaper/50 tracking-wide"
+              >
+                Tekan dan tahan lingkaran di atas selama 2 detik
+              </p>
+
+              <!-- Pengakuan Terdalam (Muncul Setelah Ditahan Penuh) -->
+              <div
+                id="unlockedConfession"
+                class="hidden mt-6 pt-6 border-t border-amber-200/15 space-y-3 text-center transition-all duration-1000"
+              >
+                <p
+                  class="font-serif italic text-xl sm:text-2xl text-amber-100 leading-relaxed"
+                >
+                  “Di perjalanan pertama, aku merekam hujan karena aku yakin
+                  kita masih punya hari esok. Di perjalanan kedua, aku tidak
+                  merekam apa-apa karena jauh di lubuk hatiku, aku tahu pelukan
+                  itu adalah yang terakhir.”
+                </p>
+                <p
+                  class="text-xs text-amber-300/70 tracking-widest uppercase pt-1"
+                >
+                  Tersimpan utuh di ingatan, selamanya.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+             BABAK 5: PEMBERHENTIAN TERAKHIR (THE FINAL LETTER & GOODBYE)
+             ===================================================================== -->
+      <section
+        id="babak-5"
+        data-chapter="Epilog • Pemberhentian Terakhir"
+        data-theme="warm"
+        class="min-h-screen py-28 px-6 flex flex-col justify-center relative windshield-glow"
+      >
+        <div class="max-w-2xl mx-auto w-full space-y-12">
+          <!-- Ilustrasi Siluet Kaca Depan & Setir Mobil -->
+          <div class="w-full max-w-md mx-auto opacity-75 reveal-element">
+            <svg
+              viewBox="0 0 400 150"
+              class="w-full h-auto"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="200" cy="70" r="38" fill="url(#finalGlow)" />
+              <path
+                d="M115 120 L192 75 M285 120 L208 75"
+                stroke="rgba(245, 240, 230, 0.25)"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M200 120 L200 80"
+                stroke="rgba(212, 175, 55, 0.45)"
+                stroke-width="1.5"
+                stroke-dasharray="6 6"
+              />
+              <path
+                d="M35 135 L75 22 L325 22 L365 135"
+                stroke="rgba(245, 240, 230, 0.15)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 135 Q200 110 380 135"
+                stroke="rgba(245, 240, 230, 0.35)"
+                stroke-width="2.5"
+                fill="rgba(14, 10, 9, 0.7)"
+              />
+              <ellipse
+                cx="290"
+                cy="130"
+                rx="34"
+                ry="22"
+                stroke="rgba(245, 240, 230, 0.4)"
+                stroke-width="3"
+                fill="#0E0A09"
+              />
+              <rect
+                x="178"
+                y="31"
+                width="44"
+                height="11"
+                rx="4"
+                stroke="rgba(245, 240, 230, 0.3)"
+                stroke-width="1.5"
+                fill="#0E0A09"
+              />
+              <line
+                x1="200"
+                y1="22"
+                x2="200"
+                y2="31"
+                stroke="rgba(245, 240, 230, 0.3)"
+                stroke-width="1.5"
+              />
+              <defs>
+                <radialGradient
+                  id="finalGlow"
+                  cx="0"
+                  cy="0"
+                  r="1"
+                  gradientUnits="userSpaceOnUse"
+                  gradientTransform="translate(200 70) rotate(90) scale(38)"
+                >
+                  <stop stop-color="#D4AF37" stop-opacity="0.35" />
+                  <stop offset="1" stop-color="#D4AF37" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Surat Perpisahan -->
+          <div
+            class="p-8 sm:p-12 rounded-3xl bg-white/[0.03] border border-amber-200/15 backdrop-blur-md space-y-6 reveal-element"
+          >
+            <p class="text-xs uppercase tracking-[0.25em] text-amber-300/70">
+              Surat Terakhir Sebelum Kita Turun
+            </p>
+            <div
+              class="space-y-5 font-serif text-xl sm:text-2xl text-creamPaper/90 leading-relaxed"
+            >
+              <p>
+                Delapan tahun, dan jalan kita selalu bertemu lagi lalu berpisah
+                lagi. Aku tahu tidak semua perpisahan itu takdir. Sebagian
+                karena aku, terutama malam itu, ketika duniamu kacau karena
+                ulahku. Maaf, dan aku tidak akan membela diri.
+              </p>
+              <p>
+                Terima kasih karena setelah semua itu kamu masih mau kembali,
+                bahkan saat benci dan sayang tinggal bersamaan. Aku bersyukur
+                diberi satu perjalanan terakhir itu: berjam-jam bersamamu,
+                memelukmu dengan utuh, dan melepasmu tanpa menahan.
+              </p>
+              <p class="italic text-amber-200">
+                Terima kasih sudah pernah menjadi rumah paling hangat di kursi
+                sebelahku. Hati-hati di jalanmu setelah ini.
+              </p>
+              <p class="text-right text-base not-italic tracking-[0.2em] text-amber-300/70 pt-2">
+                — Ipan
+              </p>
+            </div>
+          </div>
+
+          <!-- Tombol Penutup Akhir -->
+          <div class="text-center pt-4 pb-12 reveal-element">
+            <button
+              id="finalGoodbyeBtn"
+              class="px-8 py-4 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-300/40 text-amber-100 text-sm tracking-[0.18em] uppercase transition-all duration-500 shadow-[0_0_30px_rgba(212,175,55,0.15)] hover:shadow-[0_0_45px_rgba(212,175,55,0.35)]"
+            >
+              Turun di Sini &amp; Melangkah Maju
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LAYAR PENUTUP SETELAH KLIK TOMBOL TERAKHIR -->
+    <div
+      id="finalScreenOverlay"
+      class="fixed inset-0 z-50 bg-[#070606] overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-[2000ms]"
+    >
+      <canvas id="petalCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="relative min-h-full flex flex-col items-center justify-center px-6 py-14 text-center">
+        <div class="max-w-xl mx-auto space-y-7">
+          <div class="fin fin-0 w-1.5 h-1.5 rounded-full bg-amber-300/80 mx-auto animate-pulse"></div>
+          <p class="fin fin-1 font-serif italic text-2xl sm:text-4xl text-creamPaper/95 leading-relaxed">
+            “Terima kasih sudah pernah menjadi rumah. Semoga kamu selalu bahagia,
+            meski bukan lagi denganku.”
+          </p>
+          <div class="fin fin-2">
+          <svg viewBox="0 0 320 360" class="w-64 sm:w-80 mx-auto h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buket dua mawar merah muda dan satu gerbera putih">
+            <defs>
+              <radialGradient id="gGlow"><stop offset="0" stop-color="#f9a8c9" stop-opacity=".3"/><stop offset="1" stop-color="#f9a8c9" stop-opacity="0"/></radialGradient>
+              <radialGradient id="gR" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffc6dc"/><stop offset="1" stop-color="#e4588f"/></radialGradient>
+              <radialGradient id="gR2" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffd9e8"/><stop offset="1" stop-color="#f080ab"/></radialGradient>
+              <radialGradient id="gG" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe3d7"/></radialGradient>
+              <radialGradient id="gC"><stop offset="0" stop-color="#f3d36b"/><stop offset="1" stop-color="#b8892a"/></radialGradient>
+              <ellipse id="rp" cx="0" cy="-22" rx="20" ry="24" fill="url(#gR)" stroke="#b83a70" stroke-opacity=".35"/>
+              <ellipse id="rp2" cx="0" cy="-13" rx="14" ry="17" fill="url(#gR2)" stroke="#b83a70" stroke-opacity=".3"/>
+              <ellipse id="gp" cx="0" cy="-28" rx="6" ry="24" fill="url(#gG)" stroke="#cfc6b8" stroke-opacity=".6" stroke-width=".6"/>
+              <g id="rose"><use href="#rp" transform="rotate(0)"/><use href="#rp" transform="rotate(72)"/><use href="#rp" transform="rotate(144)"/><use href="#rp" transform="rotate(216)"/><use href="#rp" transform="rotate(288)"/><use href="#rp2" transform="rotate(36)"/><use href="#rp2" transform="rotate(108)"/><use href="#rp2" transform="rotate(180)"/><use href="#rp2" transform="rotate(252)"/><use href="#rp2" transform="rotate(324)"/>
+                <circle r="9" fill="#e4588f"/><path d="M0 0c4-1 6 3 3 6c-5 4-11-1-8-8c3-6 12-4 13 3" fill="none" stroke="#a82d63" stroke-width="1.4" stroke-linecap="round"/></g>
+              <g id="gerbera"><use href="#gp" transform="rotate(15)"/><use href="#gp" transform="rotate(45)"/><use href="#gp" transform="rotate(75)"/><use href="#gp" transform="rotate(105)"/><use href="#gp" transform="rotate(135)"/><use href="#gp" transform="rotate(165)"/><use href="#gp" transform="rotate(195)"/><use href="#gp" transform="rotate(225)"/><use href="#gp" transform="rotate(255)"/><use href="#gp" transform="rotate(285)"/><use href="#gp" transform="rotate(315)"/><use href="#gp" transform="rotate(345)"/><use href="#gp" transform="rotate(0)"/><use href="#gp" transform="rotate(30)"/><use href="#gp" transform="rotate(60)"/><use href="#gp" transform="rotate(90)"/><use href="#gp" transform="rotate(120)"/><use href="#gp" transform="rotate(150)"/><use href="#gp" transform="rotate(180)"/><use href="#gp" transform="rotate(210)"/><use href="#gp" transform="rotate(240)"/><use href="#gp" transform="rotate(270)"/><use href="#gp" transform="rotate(300)"/><use href="#gp" transform="rotate(330)"/>
+                <circle r="11" fill="url(#gC)"/><circle r="7.5" fill="none" stroke="#7a5a14" stroke-width="2" stroke-dasharray="1.2 2.6"/><circle r="3.5" fill="#6b4d10"/></g>
+            </defs>
+            <circle cx="160" cy="160" r="155" fill="url(#gGlow)"/>
+            <g class="sway">
+              <g fill="none" stroke="#5d8a55" stroke-width="4" stroke-linecap="round">
+                <path class="stem" pathLength="1" style="--d:3.2s" d="M160 140C160 190 160 250 160 305"/>
+                <path class="stem" pathLength="1" style="--d:3.4s" d="M95 205C105 245 140 275 158 305"/>
+                <path class="stem" pathLength="1" style="--d:3.6s" d="M225 212C215 250 180 278 162 305"/>
+              </g>
+              <path class="bloom" style="--d:4.6s" fill="#3f6b44" d="M128 265C100 255 92 235 100 225C122 228 132 245 128 265Z"/>
+              <path class="bloom" style="--d:4.8s" fill="#3f6b44" d="M192 268C222 258 232 238 224 228C202 231 192 248 192 268Z"/>
+              <g transform="translate(95 175) rotate(-15) scale(.85)"><g class="bloom" style="--d:5s"><use href="#rose"/></g></g>
+              <g transform="translate(225 180) rotate(12) scale(.9)"><g class="bloom" style="--d:5.6s"><use href="#rose"/></g></g>
+              <g transform="translate(160 95)"><g class="bloom" style="--d:4.2s"><use href="#gerbera"/></g></g>
+              <g class="bloom" style="--d:6.2s">
+                <path d="M160 300C130 280 118 308 138 318C150 322 158 308 160 300Z" fill="#f4b6cf"/>
+                <path d="M160 300C190 280 202 308 182 318C170 322 162 308 160 300Z" fill="#f4b6cf"/>
+                <path d="M156 304L140 346M164 304L180 346" stroke="#f4b6cf" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="160" cy="302" r="6" fill="#e4588f"/>
+              </g>
+            </g>
+          </svg>
+          </div>
+          <p class="fin fin-3 font-serif italic text-lg sm:text-xl text-rose-200/80 leading-relaxed max-w-md mx-auto">
+            Dua mawar merah muda untuk dua perjalanan kita, dan satu gerbera
+            putih untuk doaku: semoga langkahmu selalu ringan.
+          </p>
+          <div class="fin fin-4 pt-4">
+            <button
+              id="readAgainBtn"
+              class="text-xs uppercase tracking-[0.25em] text-creamPaper/40 hover:text-creamPaper/80 underline underline-offset-8 transition-colors"
+            >
+              Baca Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: ATMOSFER DINAMIS, KONTROL VIDEO & WEB AUDIO API
+         ===================================================================== -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // -----------------------------------------------------------------
+        // 1. WEB AUDIO API (SUARA HUJAN LEMBUT <-> PIANO MELANKOLIS)
+        // -----------------------------------------------------------------
+        let audioCtx = null;
+        let isAudioEnabled = false;
+        let currentTheme = "night"; // 'night' | 'rain' | 'void' | 'warm'
+        let isVideoAudioActive = false;
+        let rainMasterGain = null;
+        let pianoLoopTimer = null;
+
+        const audioToggleBtn = document.getElementById("audioToggleBtn");
+        const audioStatusText = document.getElementById("audioStatusText");
+        const soundBars = document.getElementById("soundBars").children;
+
+        function setupAudioEngine() {
+          if (audioCtx) return;
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+
+          // Generator Brown Noise lembut menyerupai hujan di atap mobil
+          const bufferSize = 2 * audioCtx.sampleRate;
+          const buffer = audioCtx.createBuffer(
+            1,
+            bufferSize,
+            audioCtx.sampleRate,
+          );
+          const data = buffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.0;
+          }
+
+          const noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = buffer;
+          noiseSource.loop = true;
+
+          const lowpass = audioCtx.createBiquadFilter();
+          lowpass.type = "lowpass";
+          lowpass.frequency.value = 620;
+
+          rainMasterGain = audioCtx.createGain();
+          rainMasterGain.gain.value = 0.0001;
+
+          noiseSource.connect(lowpass);
+          lowpass.connect(rainMasterGain);
+          rainMasterGain.connect(audioCtx.destination);
+          noiseSource.start(0);
+        }
+
+        function triggerPianoNote(freq) {
+          if (!audioCtx || !isAudioEnabled || isVideoAudioActive) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overtoneGain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(freq * 2, now);
+          overtoneGain.gain.value = 0.06;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + 5.0);
+          overtone.stop(now + 5.0);
+        }
+
+        function ensurePianoLoop() {
+          if (pianoLoopTimer) return;
+          const notes = [
+            349.23, 329.63, 293.66, 261.63, 392.0, 329.63, 293.66, 246.94,
+          ];
+          let step = 0;
+          triggerPianoNote(notes[0]);
+          pianoLoopTimer = setInterval(() => {
+            if (
+              isAudioEnabled &&
+              currentTheme === "warm" &&
+              !isVideoAudioActive
+            ) {
+              step = (step + 1) % notes.length;
+              triggerPianoNote(notes[step]);
+            }
+          }, 3500);
+        }
+
+        function syncAudioWithTheme() {
+          if (!audioCtx || !isAudioEnabled) return;
+          const now = audioCtx.currentTime;
+
+          // Jika suara asli video sedang aktif, kecilkan suara latar ambient
+          if (isVideoAudioActive) {
+            rainMasterGain.gain.setTargetAtTime(0.0001, now, 0.6);
+            return;
+          }
+
+          if (currentTheme === "night" || currentTheme === "rain") {
+            rainMasterGain.gain.setTargetAtTime(0.18, now, 1.2);
+          } else if (currentTheme === "void" || currentTheme === "dawn") {
+            rainMasterGain.gain.setTargetAtTime(0.02, now, 1.5);
+          } else if (currentTheme === "warm") {
+            rainMasterGain.gain.setTargetAtTime(0.0001, now, 1.2);
+            ensurePianoLoop();
+          }
+        }
+
+        function setAudioState(enable) {
+          setupAudioEngine();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          isAudioEnabled = enable;
+
+          if (isAudioEnabled) {
+            audioStatusText.textContent = "Suara: Aktif";
+            soundBars[0].style.height = "12px";
+            soundBars[1].style.height = "16px";
+            soundBars[2].style.height = "10px";
+            Array.from(soundBars).forEach((bar) =>
+              bar.classList.add("bg-amber-300"),
+            );
+            syncAudioWithTheme();
+          } else {
+            audioStatusText.textContent = "Suara: Mati";
+            soundBars[0].style.height = "6px";
+            soundBars[1].style.height = "10px";
+            soundBars[2].style.height = "4px";
+            Array.from(soundBars).forEach((bar) =>
+              bar.classList.remove("bg-amber-300"),
+            );
+            if (rainMasterGain) {
+              rainMasterGain.gain.setTargetAtTime(
+                0.0001,
+                audioCtx.currentTime,
+                0.4,
+              );
+            }
+          }
+        }
+
+        audioToggleBtn.addEventListener("click", () =>
+          setAudioState(!isAudioEnabled),
+        );
+
+        // -----------------------------------------------------------------
+        // 2. KONTROL BINGKAI VIDEO BABAK 1 (THE RECORDED RAIN)
+        // -----------------------------------------------------------------
+        const videoElement = document.getElementById("rainMemoryVideo");
+        const windshieldFallbackCanvas = document.getElementById(
+          "windshieldFallbackCanvas",
+        );
+        const toggleVideoAudioBtn = document.getElementById(
+          "toggleVideoAudioBtn",
+        );
+        const videoAudioBtnText = document.getElementById("videoAudioBtnText");
+
+        let hasCustomVideo = Boolean(
+          videoElement.querySelector("source") || videoElement.src,
+        );
+
+        // Jika user sudah menyisipkan <source src="..."> langsung di HTML
+        if (hasCustomVideo) {
+          videoElement.classList.remove("hidden");
+          videoElement.play().catch(() => {});
+        }
+
+        // Tombol "Putar Suara Momen Ini" / "Kembali ke Suara Hujan"
+        toggleVideoAudioBtn.addEventListener("click", () => {
+          if (!isAudioEnabled) {
+            setAudioState(true);
+          }
+
+          isVideoAudioActive = !isVideoAudioActive;
+
+          if (isVideoAudioActive) {
+            videoAudioBtnText.textContent = "Kembali ke Suara Hujan";
+            toggleVideoAudioBtn.classList.add(
+              "border-sky-400/60",
+              "bg-sky-500/20",
+            );
+            if (hasCustomVideo) {
+              videoElement.muted = false;
+              videoElement.volume = 1.0;
+            } else {
+              // Jika belum ada file video, tingkatkan sedikit suara hujan kabin sebagai simulasi
+              if (rainMasterGain) {
+                rainMasterGain.gain.setTargetAtTime(
+                  0.32,
+                  audioCtx.currentTime,
+                  0.5,
+                );
+              }
+              return;
+            }
+          } else {
+            videoAudioBtnText.textContent = "Putar Suara Momen Ini";
+            toggleVideoAudioBtn.classList.remove(
+              "border-sky-400/60",
+              "bg-sky-500/20",
+            );
+            if (hasCustomVideo) {
+              videoElement.muted = true;
+            }
+          }
+          syncAudioWithTheme();
+        });
+
+        // -----------------------------------------------------------------
+        // 3. KANVAS SIMULASI KACA MOBIL HUJAN (FALLBACK DI BINGKAI VIDEO)
+        // -----------------------------------------------------------------
+        const wCtx = windshieldFallbackCanvas.getContext("2d");
+        let wiperAngle = -0.6;
+        let wiperDir = 1;
+        const glassDrops = Array.from({ length: 55 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 2.2 + 0.8,
+          speed: Math.random() * 0.004 + 0.001,
+        }));
+
+        function renderWindshieldPreview() {
+          if (hasCustomVideo) return;
+          const w = (windshieldFallbackCanvas.width =
+            windshieldFallbackCanvas.offsetWidth || 640);
+          const h = (windshieldFallbackCanvas.height =
+            windshieldFallbackCanvas.offsetHeight || 360);
+
+          // Latar malam jalanan basah
+          const grad = wCtx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, "#060B19");
+          grad.addColorStop(0.6, "#0D1B38");
+          grad.addColorStop(1, "#121826");
+          wCtx.fillStyle = grad;
+          wCtx.fillRect(0, 0, w, h);
+
+          // Bokeh lampu jalanan di kejauhan
+          const lights = [
+            { x: w * 0.25, y: h * 0.42, r: 45, c: "rgba(251, 191, 36, 0.16)" },
+            { x: w * 0.72, y: h * 0.38, r: 55, c: "rgba(249, 115, 22, 0.14)" },
+            { x: w * 0.52, y: h * 0.48, r: 30, c: "rgba(56, 189, 248, 0.14)" },
+          ];
+          lights.forEach((l) => {
+            const bGrad = wCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.r);
+            bGrad.addColorStop(0, l.c);
+            bGrad.addColorStop(1, "transparent");
+            wCtx.fillStyle = bGrad;
+            wCtx.beginPath();
+            wCtx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+            wCtx.fill();
+          });
+
+          // Tetesan air menempel di kaca mobil
+          wCtx.fillStyle = "rgba(186, 230, 253, 0.35)";
+          glassDrops.forEach((d) => {
+            d.y += d.speed;
+            if (d.y > 1) {
+              d.y = 0;
+              d.x = Math.random();
+            }
+            wCtx.beginPath();
+            wCtx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+            wCtx.fill();
+          });
+
+          // Gerakan Wiper Mobil Halus
+          wiperAngle += 0.018 * wiperDir;
+          if (wiperAngle > 0.65 || wiperAngle < -0.65) wiperDir *= -1;
+
+          wCtx.save();
+          wCtx.translate(w * 0.5, h * 0.98);
+          wCtx.rotate(wiperAngle);
+          wCtx.strokeStyle = "rgba(15, 23, 42, 0.85)";
+          wCtx.lineWidth = 4;
+          wCtx.beginPath();
+          wCtx.moveTo(0, 0);
+          wCtx.lineTo(0, -h * 0.68);
+          wCtx.stroke();
+          wCtx.restore();
+
+          requestAnimationFrame(renderWindshieldPreview);
+        }
+
+        // -----------------------------------------------------------------
+        // 4. KANVAS ATMOSFER UTAMA (HUJAN LATAR -> PARTIKEL EMAS SENJA)
+        // -----------------------------------------------------------------
+        const canvas = document.getElementById("atmosphereCanvas");
+        const ctx = canvas.getContext("2d");
+        let cw, ch;
+
+        function resizeMainCanvas() {
+          cw = canvas.width = window.innerWidth;
+          ch = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeMainCanvas);
+        resizeMainCanvas();
+
+        const ambientParticles = Array.from({ length: 90 }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          size: Math.random() * 2 + 0.7,
+          speedY: Math.random() * 3.2 + 1.4,
+          speedX: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.45 + 0.1,
+          len: Math.random() * 14 + 8,
+        }));
+
+        function animateMainAtmosphere() {
+          ctx.clearRect(0, 0, cw, ch);
+
+          for (let p of ambientParticles) {
+            if (currentTheme === "night" || currentTheme === "rain") {
+              const mult = currentTheme === "rain" ? 1.35 : 0.9;
+              p.y += p.speedY * mult;
+              p.x += p.speedX;
+              if (p.y > ch) {
+                p.y = -20;
+                p.x = Math.random() * cw;
+              }
+
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(186, 230, 253, ${p.opacity * 0.6})`;
+              ctx.lineWidth = p.size * 0.6;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + p.speedX * 2, p.y + p.len);
+              ctx.stroke();
+            } else if (currentTheme === "warm") {
+              p.y -= p.speedY * 0.16;
+              p.x += Math.sin(p.y * 0.012) * 0.35;
+              if (p.y < -10) {
+                p.y = ch + 10;
+                p.x = Math.random() * cw;
+              }
+
+              ctx.beginPath();
+              ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity * 0.85})`;
+              ctx.arc(p.x, p.y, p.size * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              p.y += p.speedY * 0.08;
+              if (p.y > ch) p.y = 0;
+              ctx.beginPath();
+              ctx.fillStyle = `rgba(245, 240, 230, ${p.opacity * 0.12})`;
+              ctx.arc(p.x, p.y, p.size * 0.7, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(animateMainAtmosphere);
+        }
+
+        // -----------------------------------------------------------------
+        // 5. SCROLLYTELLING & INTERAKSI TIAP BABAK
+        // -----------------------------------------------------------------
+        const chapterBadge = document.getElementById("chapterBadge");
+        const bokehLayer = document.getElementById("bokehLayer");
+        const themeColors = {
+          night: "#080C16",
+          rain: "#0B132B",
+          void: "#121214",
+          dawn: "#141A24",
+          warm: "#1E1512",
+        };
+
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const sec = entry.target;
+                chapterBadge.textContent = sec.getAttribute("data-chapter");
+                currentTheme = sec.getAttribute("data-theme");
+                document.body.style.backgroundColor =
+                  themeColors[currentTheme] || "#080C16";
+
+                if (currentTheme === "night" || currentTheme === "rain") {
+                  bokehLayer.style.opacity = "0.8";
+                } else {
+                  bokehLayer.style.opacity = "0";
+                  // Matikan otomatis suara video jika user sudah scroll jauh melewati Babak 2
+                  if (isVideoAudioActive) {
+                    isVideoAudioActive = false;
+                    videoElement.muted = true;
+                    videoAudioBtnText.textContent = "Putar Suara Momen Ini";
+                    toggleVideoAudioBtn.classList.remove(
+                      "border-sky-400/60",
+                      "bg-sky-500/20",
+                    );
+                  }
+                }
+                syncAudioWithTheme();
+              }
+            });
+          },
+          { threshold: 0.4 },
+        );
+
+        document
+          .querySelectorAll("section[data-chapter]")
+          .forEach((s) => sectionObserver.observe(s));
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting)
+                entry.target.classList.add("is-visible");
+            });
+          },
+          { threshold: 0.15 },
+        );
+        document
+          .querySelectorAll(".reveal-element")
+          .forEach((el) => revealObserver.observe(el));
+
+        // Tombol Babak 1: Masuk ke Dalam Mobil
+        document.getElementById("enterCarBtn").addEventListener("click", () => {
+          setAudioState(true);
+          document
+            .getElementById("babak-awal")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Interaksi Struk Belanja Babak 2
+        const receiptCard = document.getElementById("receiptCard");
+        const receiptMessage = document.getElementById("receiptMessage");
+        let isReceiptExpanded = false;
+
+        function toggleReceiptCard() {
+          isReceiptExpanded = !isReceiptExpanded;
+          if (isReceiptExpanded) {
+            receiptMessage.classList.remove("hidden");
+            receiptCard.style.transform = "scale(1.02)";
+          } else {
+            receiptMessage.classList.add("hidden");
+            receiptCard.style.transform = "scale(0.98)";
+          }
+        }
+        receiptCard.addEventListener("click", toggleReceiptCard);
+        document
+          .getElementById("toggleReceiptBtn")
+          .addEventListener("click", () => {
+            if (!isReceiptExpanded) toggleReceiptCard();
+            receiptCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+
+        // Interaksi Babak 4: Tahan untuk Mengingat (Hold to Remember - 2.5 Detik)
+        const holdBtn = document.getElementById("holdRememberBtn");
+        const holdProgressCircle =
+          document.getElementById("holdProgressCircle");
+        const holdHintText = document.getElementById("holdHintText");
+        const unlockedConfession =
+          document.getElementById("unlockedConfession");
+        const holdGlowBg = document.getElementById("holdGlowBg");
+
+        const circumference = 2 * Math.PI * 44; // 276.46
+        let holdPercent = 0;
+        let holdInterval = null;
+        let isUnlocked = false;
+
+        function startHolding(e) {
+          if (e.type === "touchstart") e.preventDefault();
+          if (isUnlocked) return;
+          holdGlowBg.style.opacity = "1";
+          holdHintText.textContent =
+            "Terus tahan... mengingat pelukan terakhir itu...";
+
+          holdInterval = setInterval(() => {
+            holdPercent += 2; // 50 steps * 50ms = 2.5 detik
+            if (holdPercent >= 100) {
+              holdPercent = 100;
+              clearInterval(holdInterval);
+              completeHoldUnlock();
+            }
+            holdProgressCircle.style.strokeDashoffset =
+              circumference - (holdPercent / 100) * circumference;
+          }, 50);
+        }
+
+        function cancelHolding() {
+          if (isUnlocked) return;
+          clearInterval(holdInterval);
+          holdPercent = 0;
+          holdProgressCircle.style.strokeDashoffset = circumference;
+          holdGlowBg.style.opacity = "0";
+          holdHintText.textContent =
+            "Tekan dan tahan lingkaran di atas selama 2 detik";
+        }
+
+        function completeHoldUnlock() {
+          isUnlocked = true;
+          holdHintText.classList.add("hidden");
+          unlockedConfession.classList.remove("hidden");
+          holdBtn.classList.add(
+            "bg-amber-400",
+            "text-night",
+            "shadow-[0_0_35px_rgba(212,175,55,0.85)]",
+          );
+          if (isAudioEnabled) triggerPianoNote(523.25);
+        }
+
+        holdBtn.addEventListener("mousedown", startHolding);
+        holdBtn.addEventListener("mouseup", cancelHolding);
+        holdBtn.addEventListener("mouseleave", cancelHolding);
+        holdBtn.addEventListener("touchstart", startHolding, {
+          passive: false,
+        });
+        holdBtn.addEventListener("touchend", cancelHolding);
+
+        // Tombol Penutup Akhir & Baca Ulang
+        const finalOverlay = document.getElementById("finalScreenOverlay");
+        document
+          .getElementById("finalGoodbyeBtn")
+          .addEventListener("click", () => {
+            finalOverlay.classList.remove("opacity-0", "pointer-events-none");
+            finalOverlay.classList.add("opacity-100", "pointer-events-auto", "open");
+            finalOverlay.scrollTop = 0;
+            petalTimer = setTimeout(startPetals, 3500);
+            if (isAudioEnabled) {
+              triggerPianoNote(261.63);
+              setTimeout(() => triggerPianoNote(329.63), 1800);
+              setTimeout(() => triggerPianoNote(392.0), 3600);
+            }
+          });
+
+        document
+          .getElementById("readAgainBtn")
+          .addEventListener("click", () => {
+            finalOverlay.classList.add("opacity-0", "pointer-events-none");
+            finalOverlay.classList.remove("opacity-100", "pointer-events-auto");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            clearTimeout(petalTimer);
+            setTimeout(() => {
+              finalOverlay.classList.remove("open");
+              stopPetals();
+            }, 2100);
+          });
+
+        // Garis perjalanan di atas: progres membaca
+        const roadProgress = document.getElementById("roadProgress");
+        window.addEventListener("scroll", () => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          roadProgress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+        }, { passive: true });
+
+        // Kelopak yang berjatuhan di layar penutup
+        const petalCv = document.getElementById("petalCanvas");
+        const pctx = petalCv.getContext("2d");
+        let petals = [], petalRAF = null, petalTimer = null;
+        function newPetal(init) {
+          return { x: Math.random() * innerWidth, y: init ? -Math.random() * innerHeight : -20,
+            v: 0.4 + Math.random() * 0.7, dx: (Math.random() - 0.5) * 0.3, s: Math.random() * 100,
+            r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.03, w: 3 + Math.random() * 4,
+            a: 0.25 + Math.random() * 0.35, c: Math.random() < 0.75 ? "#f4a6c4" : "#f8f3ea" };
+        }
+        function startPetals() {
+          petalCv.width = innerWidth; petalCv.height = innerHeight;
+          petals = Array.from({ length: 26 }, () => newPetal(true));
+          cancelAnimationFrame(petalRAF);
+          (function loop() {
+            pctx.clearRect(0, 0, petalCv.width, petalCv.height);
+            petals.forEach((p, i) => {
+              p.y += p.v; p.x += Math.sin((p.y + p.s) / 60) * 0.6 + p.dx; p.r += p.vr;
+              if (p.y > petalCv.height + 20) petals[i] = newPetal(false);
+              pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.r);
+              pctx.globalAlpha = p.a; pctx.fillStyle = p.c;
+              pctx.beginPath(); pctx.ellipse(0, 0, p.w, p.w * 1.7, 0, 0, 6.283); pctx.fill();
+              pctx.restore();
+            });
+            petalRAF = requestAnimationFrame(loop);
+          })();
+        }
+        function stopPetals() { cancelAnimationFrame(petalRAF); pctx.clearRect(0, 0, petalCv.width, petalCv.height); }
+
+        // Mulai Loop Animasi saat Window Siap
+        window.onload = function () {
+          animateMainAtmosphere();
+          renderWindshieldPreview();
+        };
+      });
+    </script>
+  </body>
+</html>
